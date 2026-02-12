@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Ad M Akbar Saputra</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header id="home">
+        <div class="header-content">
+            <h1 class="fade-in"> Adi M Akbar Saputra </h1>
+            <p class="fade-in"> Web Developer </p>
+            <div class="header-buttons">
+                <button class="btn btn-primary" onclick="downloadCV()">📄 Download CV</button>
+                <button class="btn btn-outline" onclick="contactMe()">📞 Hubungi Saya</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGASI -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">AM</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="container">
+                <h2>Tentang Saya</h2>
+                <div class="about-content">
+                    <div class="profile-img" onclick="showProfileMessage()">
+                       <img src="PP - Copy.png" alt="Adi M Akbar Saputra" class="profile-photo">
+                    </div>
+                    <div class="about-text">
+                        <h3>Halo, saya Adi M Akbar Saputra! 👋</h3>
+                        <p>Saya seorang Mahasiswa Teknik Informatika Univeritas Siliwangi dan Web Developer berdomisili di Tasikmalaya. Saya telah berpengalaman selama 3+ tahun dalam membangun website dan aplikasi digital yang responsif, modern, dan user-friendly.</p>
+                        <p>Saya sangat menikmati proses kreatif dalam mengubah ide menjadi produk digital yang menarik dan fungsional.</p>
+                        <div class="about-stats">
+                            <div class="stat">
+                                <h4>1+</h4>
+                                <p>Tahun Pengalaman</p>
+                            </div>
+                            <div class="stat">
+                                <h4>15+</h4>
+                                <p>Proyek Selesai</p>
+                            </div>
+                            <div class="stat">
+                                <h4>8</h4>
+                                <p>Klien Puas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills">
+            <div class="container">
+                <h2>Skills</h2>
+                <div class="skills-filter">
+                    <button class="filter-btn active" onclick="filterSkills('all')">Semua</button>
+                    <button class="filter-btn" onclick="filterSkills('frontend')">Frontend</button>
+                    <button class="filter-btn" onclick="filterSkills('backend')">Backend</button>
+                    <button class="filter-btn" onclick="filterSkills('design')">Design</button>
+                </div>
+                <div class="skills-grid" id="skillsContainer">
+                    <!-- Skills akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <div class="container">
+                <h2>Proyek Terbaru</h2>
+                <div class="projects-grid" id="projectsContainer">
+                    <!-- Projects akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="container">
+                <h2>Hubungi Saya</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="contact-card" onclick="copyText('adi.akbar@email.com', 'Email')">
+                            <div class="contact-icon">📧</div>
+                            <div class="contact-detail">
+                                <h4>Email</h4>
+                                <p>Adi.akbar@email.com</p>
+                                <span class="copy-hint">Klik untuk copy</span>
+                            </div>
+                        </div>
+                        <div class="contact-card" onclick="copyText('+62 8195 2096 369', 'Nomor Telepon')">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-detail">
+                                <h4>Telepon</h4>
+                                <p>+62 8195 2096 369</p>
+                                <span class="copy-hint">Klik untuk copy</span>
+                            </div>
+                        </div>
+                        <div class="contact-card" onclick="openMap()">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-detail">
+                                <h4>Lokasi</h4>
+                                <p>Tasikmalaya, Indonesia</p>
+                                <span class="copy-hint">Klik lihat peta</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Kirim Pesan</h3>
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="Pesan" rows="5" required></textarea>
+                        </div>
+                        <button class="btn-submit" onclick="sendMessage()">Kirim Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <button class="social-btn" onclick="openSocial('github')">🐙</button>
+                <button class="social-btn" onclick="openSocial('linkedin')">🔗</button>
+                <button class="social-btn" onclick="openSocial('instagram')">📷</button>
+                <button class="social-btn" onclick="openSocial('twitter')">🐦</button>
+            </div>
+            <p>&copy; 2024 Adi M Akbar Saputra. All rights reserved.</p>
+            <p class="heart">Project By Sir Adi M </p>
+        </div>
+    </footer>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
